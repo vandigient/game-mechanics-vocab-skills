@@ -26,6 +26,7 @@ REQUIRED_FIELDS = [
     "- **Apply:**",
     "- **Check:**",
     "- **Distinguish:**",
+    "- **Related examples:**",
 ]
 
 fails = []
@@ -122,10 +123,25 @@ for mod in MODULES:
         if title.lower() in seen_titles:
             fail(f"Duplicate term '{title}' in {mod}")
         seen_titles.add(title.lower())
-        body = "\n".join(lines[1:])
-        for field in REQUIRED_FIELDS:
-            if field not in body:
-                fail(f"{mod} -> '{title}' missing required field: {field}")
+        fields = [line for line in lines if line.startswith("- **")]
+        if not lines[1:2] == [""] or not lines[2:3] or not lines[2].strip() or lines[2].startswith("- "):
+            fail(f"{mod} -> '{title}' needs a separate definition")
+        if len(fields) != len(REQUIRED_FIELDS) or any(
+            not line.startswith(label + " ") or not line[len(label):].strip()
+            for label, line in zip(REQUIRED_FIELDS, fields)
+        ):
+            fail(f"{mod} -> '{title}' expected each field once, in order, with content")
+        for line in fields:
+            if not line.startswith("- **Related examples:**"):
+                continue
+            cards = line.partition("** ")[2].removesuffix(".").split(", ")
+            for card in cards:
+                match = re.fullmatch(
+                    r"\[Mixer #(\d{3})\]\(https://davidnorman\.dev/game-mixer/cards/\1\.png\)", card
+                )
+                if not match or not 1 <= int(match[1]) <= 500:
+                    fail(f"{mod} -> '{title}' invalid Mixer card: {card}")
+
 
 # 5. Validate all relative markdown links and anchors
 link_re = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
@@ -155,6 +171,12 @@ if f"{total_terms} terms" not in readme_text:
 sources_text = read_text(os.path.join(REF_DIR, "sources.md"))
 if f"{total_terms} terms" not in sources_text:
     fail(f"sources.md does not state '{total_terms} terms'")
+
+for mod, count in per_module_counts.items():
+    if f"]({mod}) ({count} terms)" not in sources_text:
+        fail(f"sources.md should list {count} terms for {mod}")
+    if f"](references/{mod})" not in skill_text:
+        fail(f"SKILL.md missing route to {mod}")
 
 print(f"Modules checked: {len(MODULES)}")
 for m, c in per_module_counts.items():
