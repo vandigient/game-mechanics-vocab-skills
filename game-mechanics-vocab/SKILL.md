@@ -1,6 +1,6 @@
 ---
 name: game-mechanics-vocab
-description: Use to explain game mechanics terms, turn vague design requests ("spice up my game", "give me four mechanics to combine", "the economy feels pointless", "make turns more interesting") into precise mechanics, design instructions, and acceptance checks, or to suggest combinations of about four mechanics from different families. Covers time and action structure, space and position, action resolution, chance and risk, resource management, progression and capability, information and hidden state, interaction and exchange, puzzle and pattern, and narrative and choice.
+description: Use to review gameplay rules, explain game mechanics terms, turn vague design requests ("spice up my game", "give me four mechanics to combine", "the economy feels pointless", "make turns more interesting") into precise mechanics, design instructions, and acceptance checks, or to suggest combinations of about four mechanics from different families. Covers time and action structure, space and position, action resolution, chance and risk, resource management, progression and capability, information and hidden state, interaction and exchange, puzzle and pattern, and narrative and choice.
 ---
 
 # Game Mechanics Vocabulary
@@ -14,6 +14,7 @@ For **vague design feedback**, translate the prompt into one to three concrete m
 | "Spice up my game" or "give me four mechanics to combine" | Follow [Combine mechanics to spice up a game](#combine-mechanics-to-spice-up-a-game). |
 | "The economy feels pointless" | Check [Sources and Sinks](references/resource-management.md#sources-and-sinks), [Escalating Costs](references/resource-management.md#escalating-costs), and [Upkeep](references/resource-management.md#upkeep). |
 | "Turns feel slow" or "one player waits too long" | Compare [Alternating Activation](references/time-and-action-structure.md#alternating-activation), [Simultaneous Action Selection](references/time-and-action-structure.md#simultaneous-action-selection), and [Action Points](references/time-and-action-structure.md#action-points). |
+| "Combat feels all or nothing" | Compare [Degrees of Success](references/action-resolution.md#degrees-of-success) with [Fail Forward](references/action-resolution.md#fail-forward). |
 | "Rewards feel random and unfair" | Check [Pseudo-Random Distribution](references/chance-and-risk.md#pseudo-random-distribution), [Pity Timer](references/chance-and-risk.md#pity-timer), and [Duplicate Protection](references/chance-and-risk.md#duplicate-protection). |
 | "Death doesn't matter" | Compare [Death Penalty](references/progression-and-capability.md#death-penalty), [Permadeath](references/progression-and-capability.md#permadeath), and [Checkpoint Sacrifice](references/time-and-action-structure.md#checkpoint-sacrifice). |
 | "Players have no reason to take risks" | Use [Push Your Luck](references/chance-and-risk.md#push-your-luck), [Risk vs Reward](references/chance-and-risk.md#risk-vs-reward), and [Extraction Point](references/space-and-position.md#extraction-point). |
@@ -22,12 +23,20 @@ For **vague design feedback**, translate the prompt into one to three concrete m
 | "Stealth is unreadable" | Check [Line of Sight and Vision Cones](references/information-and-hidden-state.md#line-of-sight-and-vision-cones), [Telegraphing](references/information-and-hidden-state.md#telegraphing), and [Disguise](references/information-and-hidden-state.md#disguise). |
 | "The puzzles are just trial and error" | Use [Deduction](references/puzzle-and-pattern.md#deduction), [Constraint Logic Puzzle](references/puzzle-and-pattern.md#constraint-logic-puzzle), and [Undo and Redo](references/time-and-action-structure.md#undo-and-redo). |
 
+## Review a rule
+
+Trace one turn or attempt through the actual rules, code, or play notes. Identify what the player knows, what they can do, and what changes afterward. Separate observations from hypotheses. If the rules are missing, give a diagnostic question or test.
+
+For each finding, cite the relevant rule or location, explain the player impact, and propose the smallest change that preserves the intended challenge. Give a repeatable check and say whether you ran it.
+
+**Example.** A shop sells one permanent upgrade for 12 coins. Each win pays 4 coins. After the third win and purchase, income continues with nothing left to buy. If shopping should stay relevant, try a 4-coin single-use shield. Play two more wins from zero coins. Buying and using one shield should leave 4 coins, while skipping it should leave 8. Then check whether players ever skip the shield. If buying it is automatic, the shop still offers little choice.
+
 ## Combine mechanics to spice up a game
 
-When asked for mechanics to add or combine, usually about four:
+When asked for mechanics to add or combine, honor the requested count. If unspecified, start with four.
 
 1. **Learn the game.** Identify the genre, core loop, platform, and what already exists. If the game is unknown, ask once or state the assumption.
-2. **Pick from different families.** Choose about four mechanics from different modules in the routing table, so the combination touches different kinds of decisions, such as time, risk, information, and consequence.
+2. **Pick from different families.** Choose complementary mechanics from different modules in the routing table, so the combination touches different kinds of decisions, such as time, risk, information, and consequence.
 3. **Prefer tension between them.** Favor mechanics that interact, such as a risk mechanic paired with a safety net, or hidden information paired with a social mechanic.
 4. **Explain each pick.** For each mechanic, link its entry, cite related Mixer IDs when useful, and say what it changes in this game.
 5. **Describe the combination.** Explain how the mechanics interact in one short play scenario, and name one risk or balance concern.
@@ -60,15 +69,15 @@ For visual reference, point to the linked family sheets in [source material](ref
 
 - **Push your luck vs risk vs reward vs checkpoint sacrifice:** [Push Your Luck](references/chance-and-risk.md#push-your-luck) is a repeated choice to continue and risk accumulated gains. [Risk vs Reward](references/chance-and-risk.md#risk-vs-reward) is the general trade-off between danger and payoff. [Checkpoint Sacrifice](references/time-and-action-structure.md#checkpoint-sacrifice) gives up a safety net for a reward.
 - **Permadeath vs death penalty vs roguelike meta-progression:** [Permadeath](references/progression-and-capability.md#permadeath) permanently ends a character or run. A [Death Penalty](references/progression-and-capability.md#death-penalty) costs progress without ending it. [Roguelike Meta-Progression](references/progression-and-capability.md#roguelike-meta-progression) keeps permanent upgrades across runs.
-- **Hidden information vs fog of war vs asymmetric information:** [Hidden Information](references/information-and-hidden-state.md#hidden-information) is known to some players but not others. [Fog of War](references/information-and-hidden-state.md#fog-of-war) hides unexplored areas of the map. [Asymmetric Information](references/information-and-hidden-state.md#asymmetric-information) gives different players different pieces of knowledge to share.
+- **Hidden information vs fog of war vs asymmetric information:** [Hidden Information](references/information-and-hidden-state.md#hidden-information) can be unknown to everyone. [Fog of War](references/information-and-hidden-state.md#fog-of-war) limits map knowledge according to exploration and current visibility. [Asymmetric Information](references/information-and-hidden-state.md#asymmetric-information) means players know different things, whether they cooperate or compete.
 - **Mechanics vs feel and motivation:** Use this skill for the rules and systems of play. For player-facing feel and motivation, such as core and meta loops, variable rewards, coyote time, input buffering, and telegraphing as readability, see [game-vocab-skills](https://github.com/vandigient/game-vocab-skills).
 
 ## Baseline checks
 
 Before declaring a mechanic finished:
 
-1. **The decision is real:** The mechanic creates a choice with trade-offs, and players can understand the choice from the information the game shows them.
-2. **Rules hold at the edges:** Limits, resets, ties, and failure cases behave as specified, including saving and loading mid-state.
+1. **The player has agency:** Players can explain the trade-off or demonstrate the timing or precision the rule tests.
+2. **Rules hold at the edges:** Limits, resets, ties, and failure cases behave as specified, including mid-state saves where supported.
 3. **It fits the combination:** When combined with other mechanics, interactions are intentional, and exploits or dominant strategies have been checked in play.
 
 For attribution and references, see [sources and scope](references/sources.md). For David Norman's linked charts, family sheets, and cards, see [source material](references/source-material.md).

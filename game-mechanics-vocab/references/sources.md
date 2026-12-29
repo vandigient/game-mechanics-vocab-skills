@@ -15,7 +15,7 @@ This pack provides shared game mechanics vocabulary for steering AI coding agent
 9. [Puzzle and pattern](puzzle-and-pattern.md) (14 terms), Mixer 401–450
 10. [Narrative and choice](narrative-and-choice.md) (18 terms), Mixer 451–500
 
-Each module uses the family's two sections as subheadings. Entries cite related catalog IDs as "Mixer #NNN". Some well-known mechanics that the catalog does not list separately, such as deckbuilding, New Game Plus, and environmental storytelling, are added in the module where they fit.
+Each module uses the family's two sections as subheadings. Each **Related examples** link points to a Mixer card. Its number identifies a game example, not a definition or an endorsement of the suggested change. A term can draw on examples from several families. Some well-known mechanics that the catalog does not list separately, such as deckbuilding, New Game Plus, and environmental storytelling, are added in the module where they fit.
 
 For player-facing feel and motivation, such as core and meta loops, variable rewards, coyote time, input buffering, telegraphing as readability, and save-data versioning, see the sibling pack [game-vocab-skills](https://github.com/vandigient/game-vocab-skills). Where those terms overlap, this pack links to that pack rather than repeating its treatment.
 
@@ -24,7 +24,7 @@ The entries are original summaries written for agent steering. They do not repro
 ## Primary inspiration and attribution
 
 - **David Norman (@1DavidNorman)**: [*Game Mechanic Mixer: 500 game mechanics to mix and match*](https://davidnorman.dev/game-mixer/), a catalog of 500 mechanics from 434 games, organized into five groups, ten families, and twenty sections, with illustrated family sheets and cards. Shared in [his X post](https://x.com/1DavidNorman/status/2137602747817927014). His domain groupings and mechanic examples inspired this pack's structure and vocabulary. Thank you to David Norman for cataloguing, illustrating, and sharing it.
-- **James West Jr.**: [*Game Mechanic Compendium*](https://compendium.tallmove.com/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The Mixer's guide notes that it is adapted from the Compendium.
+- **James West Jr.**: [*Game Mechanic Compendium*](https://compendium.tallmove.com/), licensed [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Norman credits the Compendium for the ten families and 375 examples in the Mixer.
 
 This repository is not affiliated with or endorsed by David Norman or James West Jr.
 
